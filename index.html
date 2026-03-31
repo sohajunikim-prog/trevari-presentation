@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그로스를 만든 실험들 — 트립스토어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root {
+    --bg: #09090f;
+    --card: #13131f;
+    --card2: #1a1a2e;
+    --accent: #6C8FFF;
+    --green: #34d399;
+    --red: #ef5b5b;
+    --orange: #ffb847;
+    --purple: #b085ff;
+    --gray: #9999bb;
+    --dim: #555570;
+    --border: #2a2a40;
+  }
+
+  .reveal { font-family: 'Inter', -apple-system, sans-serif; color: #eee; font-size: 42px; }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section { padding: 12px 48px; box-sizing: border-box; }
+  .reveal h1, .reveal h2, .reveal h3 { font-weight: 800; letter-spacing: -0.03em; text-transform: none; margin: 0; color: #fff; }
+  .reveal h1 { font-size: 2.6em; line-height: 1.05; }
+  .reveal h2 { font-size: 1.6em; line-height: 1.15; }
+  .reveal h3 { font-size: 1.1em; font-weight: 700; }
+  .reveal p { font-weight: 300; line-height: 1.6; color: var(--gray); margin: 0; font-size: 19px; }
+  .reveal .slide-background { background: var(--bg) !important; }
+  .reveal ul, .reveal ol { font-size: 17px; color: var(--gray); margin: 0; }
+  .reveal li { margin-bottom: 4px; line-height: 1.5; }
+
+  .accent { color: var(--accent); }
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .orange { color: var(--orange); }
+  .purple { color: var(--purple); }
+  .dim { color: var(--dim); }
+  .bold { font-weight: 700; color: #fff; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .small { font-size: 18px; }
+
+  .tag { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 10px; }
+  .tag-accent { background: rgba(108,143,255,0.12); color: var(--accent); }
+  .tag-green { background: rgba(52,211,153,0.12); color: var(--green); }
+  .tag-purple { background: rgba(176,133,255,0.12); color: var(--purple); }
+  .tag-orange { background: rgba(255,184,71,0.12); color: var(--orange); }
+
+  .divider { width: 48px; height: 3px; background: var(--accent); margin: 14px 0; border-radius: 2px; }
+  .divider-sm { width: 32px; height: 2px; background: var(--accent); margin: 8px 0; border-radius: 2px; }
+
+  .card { background: var(--card); border-radius: 16px; padding: 16px; margin: 6px 0; border: 1px solid var(--border); }
+  .card-accent { border-top: 3px solid var(--accent); }
+  .card-green { border-top: 3px solid var(--green); }
+  .card-orange { border-top: 3px solid var(--orange); }
+  .card-purple { border-top: 3px solid var(--purple); }
+
+  .grid { display: grid; gap: 10px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .metric { font-size: 36px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+  .metric-sm { font-size: 26px; font-weight: 800; }
+  .metric-label { font-size: 12px; color: var(--dim); font-weight: 500; margin-top: 4px; letter-spacing: 0.02em; }
+
+  .vs-card { background: var(--card); border-radius: 16px; padding: 18px; border: 1px solid var(--border); text-align: center; }
+  .vs-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: 800; font-size: 16px; }
+
+  .flow { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .flow-step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 16px; flex: 1; text-align: center; }
+  .flow-arrow { color: var(--dim); font-size: 18px; flex-shrink: 0; }
+
+  .takeaway { background: linear-gradient(135deg, rgba(108,143,255,0.08), rgba(176,133,255,0.06)); border: 1px solid rgba(108,143,255,0.2); border-radius: 16px; padding: 18px; margin: 6px 0; }
+
+  .chapter-title { display: flex; align-items: center; justify-content: center; height: 100%; text-align: center; }
+  .reveal .slides section.chapter-slide { display: flex !important; align-items: center; justify-content: center; }
+  .chapter-num { font-size: 120px; font-weight: 900; color: rgba(108,143,255,0.15); position: absolute; top: 30%; right: 10%; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════ 1. TITLE ═══════════ -->
+<section>
+  <div style="margin-top: 60px;">
+    <span class="tag tag-accent">TREVARI REINVENTING MARKETING</span>
+    <h1 style="margin-top: 8px;">그로스를 만든<br><span class="accent">실험들.</span></h1>
+    <p style="font-size: 19px; margin-top: 18px; color: var(--gray);">실험하고, 측정하고, 성장하다 — 트립스토어 이야기</p>
+    <div class="divider" style="margin-top: 20px;"></div>
+    <p style="font-size: 17px; margin-top: 10px; color: #fff;">김현우 <span class="dim">|</span> 트립스토어 CMO</p>
+    <p style="font-size: 17px; color: var(--dim);">2026.04.02</p>
+  </div>
+</section>
+
+<!-- ═══════════ 2. INTRO ═══════════ -->
+<section>
+  <span class="tag tag-accent">ABOUT</span>
+  <h2>15년 B2C 마케팅</h2>
+  <div class="divider-sm"></div>
+  <div class="flow" style="margin: 16px 0;">
+    <div class="flow-step">스터디맥스<br><span class="dim small">마케팅팀</span></div>
+    <div class="flow-arrow">></div>
+    <div class="flow-step">직방<br><span class="dim small">퍼포먼스 리드</span></div>
+    <div class="flow-arrow">></div>
+    <div class="flow-step">8퍼센트<br><span class="dim small">CMO</span></div>
+    <div class="flow-arrow">></div>
+    <div class="flow-step">클래스101<br><span class="dim small">마케팅 헤드</span></div>
+    <div class="flow-arrow">></div>
+    <div class="flow-step" style="border-color: var(--accent);">트립스토어<br><span class="accent small">CMO</span></div>
+  </div>
+  <div class="card" style="margin-top: 14px;">
+    <p style="font-size: 18px; color: #fff; font-weight: 500;">트립스토어</p>
+    <p style="font-size: 17px;">여행 패키지 비교 플랫폼 — 하나투어, 모두투어, 노랑풍선 등 여행사 상품을 한 곳에서 비교하고 예약</p>
+  </div>
+  <p style="font-size: 18px; margin-top: 16px; color: #fff; font-weight: 500;">오늘 이야기</p>
+  <div class="grid grid-2" style="margin-top: 6px;">
+    <div class="card card-accent" style="text-align: center;">
+      <p class="small bold">01</p>
+      <p class="small">브랜디드 콘텐츠로<br>포지션을 만들다</p>
+    </div>
+    <div class="card card-purple" style="text-align: center;">
+      <p class="small bold">02</p>
+      <p class="small">AI와 함께<br>그로스를 만들다</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CHAPTER 1 TITLE ═══════════ -->
+<section class="chapter-slide">
+  <div class="chapter-title" style="flex-direction: column;">
+    <span class="tag tag-accent">CHAPTER 01</span>
+    <h1 style="font-size: 2em; margin-top: 8px;">브랜디드 콘텐츠로<br><span class="accent">포지션</span>을 만들다</h1>
+  </div>
+</section>
+
+<!-- ═══════════ 3. CATEGORY ═══════════ -->
+<section>
+  <span class="tag tag-accent">POSITIONING</span>
+  <h2>뾰족한 카테고리에 집중하다</h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 18px; margin: 10px 0;">여행 시장은 넓다. 하나투어, 마이리얼트립, 야놀자까지.<br>모든 것이 되려 하면, 아무것도 아닌 게 된다.</p>
+  <div class="card card-accent" style="margin-top: 12px;">
+    <p style="font-size: 17px; color: var(--accent); font-weight: 600;">트립스토어의 카테고리</p>
+    <p style="font-size: 22px; color: #fff; font-weight: 800; margin-top: 4px;">패키지여행 비교</p>
+    <p style="font-size: 17px; margin-top: 6px;">자유여행도 숙박도 아닌, <span class="bold">패키지여행</span>. 여행사가 아닌, <span class="bold">비교 플랫폼</span>.<br>이 카테고리에서 국내에 직접 경쟁하는 곳이 거의 없다.</p>
+  </div>
+  <div class="takeaway" style="margin-top: 14px; text-align: center;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">"패키지여행 비교는 트립스토어"</p>
+    <p style="font-size: 17px; color: var(--accent);">이 인식을 어떻게 심을 것인가?</p>
+  </div>
+</section>
+
+<!-- ═══════════ 4. CUSTOMER BEHAVIOR ═══════════ -->
+<section>
+  <span class="tag tag-orange">CUSTOMER RESEARCH</span>
+  <h2>우리 고객은<br>이미 비교하고 있었다</h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 17px; margin: 8px 0;">300명 대상 정량조사 — 40-50대 패키지 여행 구매 여정</p>
+  <div class="grid grid-2" style="margin-top: 12px;">
+    <div class="card" style="text-align: center;">
+      <p style="font-size: 14px; color: var(--dim); font-weight: 500;">여행사 홈페이지 직접 방문</p>
+      <div class="metric orange" style="font-size: 52px; margin-top: 8px;">72-85%</div>
+      <div class="metric-label" style="font-size: 14px;">40대 72% · 50대 85%</div>
+    </div>
+    <div class="card" style="text-align: center;">
+      <p style="font-size: 14px; color: var(--dim); font-weight: 500;">2-3개 상품 비교 후 결정</p>
+      <div class="metric orange" style="font-size: 52px; margin-top: 8px;">71%</div>
+      <div class="metric-label" style="font-size: 14px;">전 연령대 고르게 높음</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 12px; border-left: 3px solid var(--accent);">
+    <p style="font-size: 16px; color: var(--dim); margin-bottom: 4px;">예약자가 말한 이유</p>
+    <p style="font-size: 19px; color: #fff; font-weight: 600;">"여러 여행상품을 쉽게 비교할 수 있어 편했다"</p>
+  </div>
+  <div class="takeaway" style="margin-top: 12px; text-align: center;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">비교는 이미 하고 있다</p>
+    <p style="font-size: 17px; color: var(--accent);">더 나은 방법이 있다는 걸 알리는 게 과제였다</p>
+  </div>
+</section>
+
+<!-- ═══════════ 5. EXPERIMENT ═══════════ -->
+<section>
+  <span class="tag tag-green">BRANDED CONTENT</span>
+  <h2>다양하게 실험했다</h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 17px; margin: 8px 0;">어떤 콘텐츠가 "패키지여행 비교 = 트립스토어"를 가장 잘 심어줄까?</p>
+  <div class="grid grid-3" style="margin-top: 12px;">
+    <div class="card card-orange" style="text-align: center;">
+      <p style="font-size: 14px; color: var(--orange); font-weight: 600;">정보성 크리에이터</p>
+      <a href="https://www.youtube.com/watch?v=z5zAwYY8vGQ" target="_blank" style="text-decoration: none;">
+        <img src="https://img.youtube.com/vi/z5zAwYY8vGQ/mqdefault.jpg" style="width: 100%; border-radius: 10px; margin: 8px 0;">
+      </a>
+      <p style="font-size: 16px; color: #fff; font-weight: 700;">짤컷 · 1분미만</p>
+      <p style="font-size: 14px; color: var(--dim);">서비스 강점을 직접 설명</p>
+    </div>
+    <div class="card card-orange" style="text-align: center;">
+      <p style="font-size: 14px; color: var(--orange); font-weight: 600;">연예인</p>
+      <a href="https://www.youtube.com/watch?v=59GyyHdV3UQ" target="_blank" style="text-decoration: none;">
+        <img src="https://img.youtube.com/vi/59GyyHdV3UQ/mqdefault.jpg" style="width: 100%; border-radius: 10px; margin: 8px 0;">
+      </a>
+      <p style="font-size: 16px; color: #fff; font-weight: 700;">선우용여 · 최강록 · 장성규</p>
+      <p style="font-size: 14px; color: var(--dim);">조회수 압도적</p>
+    </div>
+    <div class="card card-green" style="text-align: center;">
+      <p style="font-size: 14px; color: var(--green); font-weight: 600;">여행 인플루언서</p>
+      <a href="https://www.youtube.com/watch?v=mjG2_HKBkP0" target="_blank" style="text-decoration: none;">
+        <img src="https://img.youtube.com/vi/mjG2_HKBkP0/mqdefault.jpg" style="width: 100%; border-radius: 10px; margin: 8px 0;">
+      </a>
+      <p style="font-size: 16px; color: #fff; font-weight: 700;">꾸준 · 요지경 · 수십 명</p>
+      <p style="font-size: 14px; color: var(--dim);">직접 패키지 체험</p>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top: 12px; text-align: center;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">2년간 세 카테고리를 다 시도했다. 뭐가 됐을까?</p>
+  </div>
+</section>
+
+<!-- ═══════════ 6. DATA-DRIVEN DECISION ═══════════ -->
+<section>
+  <span class="tag tag-orange">EXPERIMENT</span>
+  <h2>데이터로 판단했다</h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 17px; margin: 8px 0;">조회수는 연예인이 압도적. 하지만 전환은?</p>
+  <div class="grid grid-2" style="margin-top: 12px;">
+    <div class="vs-card">
+      <div class="vs-badge" style="background: rgba(255,184,71,0.15); color: var(--orange);">연예인</div>
+      <p style="font-size: 17px; margin-top: 8px;">선우용여 · 최강록 · 만리장성규</p>
+      <div style="margin-top: 10px;">
+        <div class="metric orange">156만</div>
+        <div class="metric-label">순풍선우용여 조회수</div>
+      </div>
+      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+        <p style="font-size: 17px; color: var(--dim);">직접유입 / 쿠폰 <span class="bold" style="color: var(--dim);">낮음</span></p>
+      </div>
+    </div>
+    <div class="vs-card" style="border: 1px solid var(--green);">
+      <div class="vs-badge" style="background: rgba(52,211,153,0.15); color: var(--green);">여행 인플루언서</div>
+      <p style="font-size: 17px; margin-top: 8px;">꾸준 · 요지경 · 수십 명</p>
+      <div style="margin-top: 10px;">
+        <div class="metric green">99만</div>
+        <div class="metric-label">세계는요지경 조회수</div>
+      </div>
+      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+        <p style="font-size: 17px; color: var(--green);">직접유입 / 쿠폰 <span class="bold green">압도적</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top: 12px;">
+    <p style="font-size: 17px; color: #fff; font-weight: 600;">조회수가 아니라 전환을 봐야 한다</p>
+    <p style="font-size: 16px; margin-top: 4px;">여행 인플루언서가 직접 체험하는 콘텐츠 — 서비스 강점 + 여행 경험을 동시에 전달. 정보성("말로 설명")의 한계를 경험이 넘었다.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 6. INSIGHT 1 ═══════════ -->
+<section>
+  <span class="tag tag-accent">INSIGHT</span>
+  <h2>브랜디드 콘텐츠가<br>왜 그로스를 만드는가</h2>
+  <div class="divider-sm"></div>
+  <div class="card card-green" style="margin-top: 12px; text-align: center;">
+    <p style="font-size: 17px; color: var(--gray);">브랜디드 본격 시작 후 (25.05~07)</p>
+    <div class="metric green" style="font-size: 48px; margin-top: 6px;">'트립스토어' 검색량 2배+</div>
+    <div class="metric-label" style="font-size: 17px;">브랜드 검색량 증가</div>
+  </div>
+  <div class="card" style="margin-top: 10px;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">이것이 만드는 선순환</p>
+    <div class="flow" style="margin-top: 8px;">
+      <div class="flow-step">브랜디드<br>콘텐츠</div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">브랜드<br>검색 <span class="green bold">2배+</span></div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">Organic<br>유입·예약 성장</div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">Paid<br>여유 예산</div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">인지<br>확대</div>
+    </div>
+    <p style="font-size: 17px; margin-top: 10px;">Paid만으로는 이 선순환이 안 만들어진다.<br>Paid를 끄면 유입이 사라지지만, <span class="bold">브랜드 인지는 남는다.</span></p>
+  </div>
+</section>
+
+<!-- ═══════════ CHAPTER 2 TITLE ═══════════ -->
+<section class="chapter-slide">
+  <div class="chapter-title" style="flex-direction: column;">
+    <span class="tag tag-purple">CHAPTER 02</span>
+    <h1 style="font-size: 2em; margin-top: 8px;">AI와 함께<br><span class="purple">그로스</span>를 만들다</h1>
+  </div>
+</section>
+
+<!-- ═══════════ 7. ATTRIBUTION BG ═══════════ -->
+<section>
+  <span class="tag tag-purple">CASE A</span>
+  <h2>우리만의 측정 기준을 만들다</h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 18px; margin: 8px 0; color: #fff; font-weight: 500;">왜 자체 모델이 필요했는가</p>
+  <div class="grid" style="grid-template-columns: 1fr; gap: 8px;">
+    <div class="card">
+      <p style="font-size: 17px;"><span class="accent bold">플랫폼은 자기에게 유리하게 보고</span> — Google은 Google 덕분, Meta는 Meta 덕분이라고 말함. 중복 카운팅.</p>
+    </div>
+    <div class="card">
+      <p style="font-size: 17px;"><span class="accent bold">First-touch가 중요</span> — 인지도가 낮은 브랜드는 첫 접점 평가가 핵심. 대부분의 툴은 last-touch 편향.</p>
+    </div>
+    <div class="card">
+      <p style="font-size: 17px;"><span class="accent bold">툴마다 기준이 다름</span> — GA4, AppsFlyer 등 각 측정 툴의 어트리뷰션 기준이 달라, 같은 전환도 다른 숫자로 보임.</p>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top: 10px; text-align: center;">
+    <p style="font-size: 17px; color: #fff; font-weight: 700;">우리의 기준은 우리가 만들어야 한다</p>
+    <p style="font-size: 12px; color: var(--accent);">BQ에서 First-touch 50% + Last-touch 50% 통합 기여모델 구축</p>
+  </div>
+</section>
+
+<!-- ═══════════ 8. DISCOVERY ═══════════ -->
+<section>
+  <span class="tag tag-purple">DISCOVERY</span>
+  <h2>Google 보고가 실제 예약과<br>거의 무관했다</h2>
+  <div class="divider-sm"></div>
+  <div class="card card-orange" style="margin-top: 12px;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">원인</p>
+    <p style="font-size: 17px; margin-top: 4px;">Primary 전환 액션이 <span class="orange bold">91개</span> 등록되어 있었음</p>
+    <p style="font-size: 17px;">main_view, app_open 같은 사소한 이벤트까지 전부 Primary</p>
+    <p style="font-size: 17px; margin-top: 6px;">Google ML이 "전환 최적화"를 했지만,<br>최적화 대상이 <span class="red bold">진짜 예약이 아니었음</span></p>
+  </div>
+  <div class="flow" style="margin-top: 14px;">
+    <div class="flow-step" style="border-color: var(--orange);">Primary <span class="orange bold">91</span>개<br><span class="small dim">잡음 포함</span></div>
+    <div class="flow-arrow">></div>
+    <div class="flow-step">Primary <span class="bold">21</span>개<br><span class="small dim">1차 정리</span></div>
+    <div class="flow-arrow">></div>
+    <div class="flow-step" style="border-color: var(--green);">Primary <span class="green bold">10</span>개<br><span class="small dim">중복 제거</span></div>
+    <div class="flow-arrow">></div>
+    <div class="flow-step" style="border-color: var(--accent);">OCI 구축<br><span class="small dim">BQ > Google 피드백</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 9. RESULT A ═══════════ -->
+<section>
+  <span class="tag tag-green">RESULT</span>
+  <h2>AU 캠페인 CAC <span class="green">-44%</span></h2>
+  <div class="divider-sm"></div>
+  <div class="card card-green" style="margin-top: 14px; text-align: center;">
+    <div class="metric green" style="font-size: 56px;">-44%</div>
+    <div class="metric-label" style="font-size: 18px;">AU Campaign CAC</div>
+  </div>
+  <div class="card" style="margin-top: 10px;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">OCI (Offline Conversion Import)</p>
+    <div class="flow" style="margin-top: 8px;">
+      <div class="flow-step">BQ 실제 예약<br><span class="small dim">GCLID 기반</span></div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">Google Ads<br><span class="small dim">전환 피드백</span></div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">ML 학습<br><span class="small green bold">진짜 구매자 패턴</span></div>
+    </div>
+    <p style="font-size: 12px; margin-top: 8px; color: var(--dim);">Google ML이 실제 예약 데이터를 학습 > 지속적 개선 중</p>
+  </div>
+  <div class="takeaway" style="margin-top: 10px; text-align: center;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">자체 측정 체계가 있어야 올바른 판단이 가능하다</p>
+    <p style="font-size: 16px; margin-top: 4px; color: var(--accent);">자체 성장 엔진도 마찬가지다</p>
+  </div>
+</section>
+
+<!-- ═══════════ 10. SEO BG ═══════════ -->
+<section>
+  <span class="tag tag-purple">CASE B</span>
+  <h2>SEO를 성장 엔진으로 만들다</h2>
+  <div class="divider-sm"></div>
+  <div class="card" style="margin-top: 12px;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">왜 시작했는가</p>
+    <p style="font-size: 17px; margin-top: 6px;">마케팅비 증액 없이 <span class="bold">지속적인 성장 동력</span>을 만들고 싶었다</p>
+    <p style="font-size: 17px; margin-top: 4px;">단순 방문이 아닌 <span class="accent bold">전환에 기여하는 유입</span>이어야 한다</p>
+    <p style="font-size: 17px; margin-top: 4px;">Paid는 멈추면 사라진다. Organic은 <span class="bold">축적되는 자산</span>이다.</p>
+  </div>
+  <div class="grid grid-2" style="margin-top: 10px;">
+    <div class="card card-accent" style="text-align: center;">
+      <p class="small dim">KPI</p>
+      <p style="font-size: 18px; color: #fff; font-weight: 600; margin-top: 4px;">블로그 방문수<br><span class="accent">x</span> 서비스 전환율</p>
+    </div>
+    <div class="card card-accent" style="text-align: center;">
+      <p class="small dim">키워드 전략</p>
+      <p style="font-size: 18px; color: #fff; font-weight: 600; margin-top: 4px;">1,900개 포커스<br><span class="accent">실측 CVR 기반</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 11. SEO HOW 1 — KEYWORD + CONTENT ═══════════ -->
+<section>
+  <span class="tag tag-purple">HOW — CONTENT</span>
+  <h2>검색량이 높으면<br>좋은 키워드일까?</h2>
+  <div class="divider-sm"></div>
+  <div class="grid grid-2" style="margin-top: 12px;">
+    <div class="card card-orange" style="text-align: center;">
+      <p style="font-size: 14px; color: var(--orange); font-weight: 600;">처음에는</p>
+      <p style="font-size: 17px; color: #fff; font-weight: 600; margin-top: 6px;">검색량 높은 키워드부터</p>
+      <p style="font-size: 15px; margin-top: 4px;">방문은 오는데<br><span class="orange bold">전환이 안 됨</span></p>
+    </div>
+    <div class="card card-green" style="text-align: center;">
+      <p style="font-size: 14px; color: var(--green); font-weight: 600;">바꾼 기준</p>
+      <p style="font-size: 17px; color: #fff; font-weight: 600; margin-top: 6px;">전환에 기여하는 키워드</p>
+      <p style="font-size: 15px; margin-top: 4px;"><span class="mono" style="font-size: 14px;">√검색량 × 실측 CVR</span><br><span class="green bold">1,901개</span> 포커스 DB</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 12px;">
+    <p style="font-size: 17px; color: #fff; font-weight: 600;">양을 늘려도 품질이 유지되는 구조</p>
+    <div class="grid grid-3" style="margin-top: 8px;">
+      <div style="text-align: center;">
+        <p style="font-size: 15px; color: var(--accent); font-weight: 600;">5개 콘텐츠 그룹</p>
+        <p style="font-size: 14px; color: var(--dim);">일정 · 비용 · 맛집 · 숙소 · 시즌</p>
+      </div>
+      <div style="text-align: center;">
+        <p style="font-size: 15px; color: var(--green); font-weight: 600;">실사진만 사용</p>
+        <p style="font-size: 14px; color: var(--dim);">인스타 · 스팟체험 수집</p>
+      </div>
+      <div style="text-align: center;">
+        <p style="font-size: 15px; color: var(--purple); font-weight: 600;">발행 전 검증</p>
+        <p style="font-size: 14px; color: var(--dim);">E-E-A-T · 중복 체크</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 12. SEO HOW 2 — FEEDBACK LOOP ═══════════ -->
+<section>
+  <span class="tag tag-purple">HOW — FEEDBACK LOOP</span>
+  <h2>쓰고 끝이 아니라<br>매일 돌아가는 루프</h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 17px; margin: 8px 0;">어떤 글이 전환되는지 모르면, 계속 같은 방식으로 쓰게 된다</p>
+  <div class="card card-accent" style="margin-top: 12px;">
+    <p style="font-size: 17px; color: #fff; font-weight: 600;">매일 아침 자동으로</p>
+    <div class="flow" style="margin-top: 10px;">
+      <div class="flow-step" style="border-color: var(--green);">발행</div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">성과 수집<br><span class="small dim">Amplitude · GSC · Serper</span></div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step" style="border-color: var(--accent);">AI 진단<br><span class="small dim">전환 패턴 분석</span></div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step">키워드<br>우선순위 조정</div>
+      <div class="flow-arrow">></div>
+      <div class="flow-step" style="border-color: var(--green);">다음 발행</div>
+    </div>
+  </div>
+  <div class="grid grid-2" style="margin-top: 12px;">
+    <div class="card" style="text-align: center;">
+      <p style="font-size: 15px; color: var(--dim);">예시</p>
+      <p style="font-size: 17px; color: #fff; font-weight: 600; margin-top: 4px;">"장가계 3박4일" CVR 9.3%</p>
+      <p style="font-size: 15px; color: var(--gray); margin-top: 4px;">검색량은 적지만 전환율이 높다<br>→ 관련 키워드 우선 발행</p>
+    </div>
+    <div class="card" style="text-align: center;">
+      <p style="font-size: 15px; color: var(--dim);">리포트</p>
+      <p style="font-size: 17px; color: #fff; font-weight: 700; margin-top: 4px;">노션 + 슬랙 DM</p>
+      <p style="font-size: 15px; color: var(--gray); margin-top: 4px;">매일 10:05 자동 발행<br>진단 + 개선안 + 우선순위</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 12. SEO RESULT ═══════════ -->
+<section>
+  <span class="tag tag-green">RESULT</span>
+  <h2>Organic 유입 <span class="green">약 2배</span> 성장</h2>
+  <div class="divider-sm"></div>
+  <div class="card card-green" style="margin-top: 12px; text-align: center;">
+    <p class="small dim">전년 동기 대비 Organic 유입</p>
+    <div class="metric green" style="font-size: 56px; margin-top: 6px;">+101%</div>
+    <p style="font-size: 17px; color: var(--gray); margin-top: 6px;">2025년 12월 블로그 시작 > 3개월 만에 2배</p>
+  </div>
+  <div class="card" style="margin-top: 10px;">
+    <p style="font-size: 17px;">현재 하루 100건 발행 중 — 키워드 전략 · SEO 점수 체계 · 사진 수집 자동화 인프라가 갖춰져 있어 <span class="bold">양을 늘려도 품질이 유지</span>된다.</p>
+  </div>
+</section>
+
+<!-- ═══════════ OVERVIEW ═══════════ -->
+<section>
+  <span class="tag tag-purple">OVERVIEW</span>
+  <h2>지금 AI로 동시에<br>돌리고 있는 것들</h2>
+  <div class="divider-sm"></div>
+  <div class="grid grid-2" style="margin-top: 12px;">
+    <div class="card card-accent">
+      <p style="font-size: 15px; color: var(--accent); font-weight: 600;">측정 · 최적화</p>
+      <p style="font-size: 16px; margin-top: 6px;">자체 기여모델 + OCI<br>매체별 CAC 자동 분석<br>광고소재 성과 체크</p>
+    </div>
+    <div class="card card-green">
+      <p style="font-size: 15px; color: var(--green); font-weight: 600;">콘텐츠 · 성장</p>
+      <p style="font-size: 16px; margin-top: 6px;">SEO 100건/일 + 피드백 루프<br>데일리 브리핑 자동 생성<br>광고소재 자동 생성</p>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top: 14px; text-align: center;">
+    <p style="font-size: 18px; color: #fff; font-weight: 600;">이 모든 것이 매일 자동으로 돌아가고 있다</p>
+    <p style="font-size: 17px; color: var(--accent);">실행 속도가 이렇게 빨라진 만큼 —</p>
+  </div>
+</section>
+
+<!-- ═══════════ 13. TAKEAWAY ═══════════ -->
+<section>
+  <span class="tag tag-accent">TAKEAWAY</span>
+  <h2>AI는 속도를 올려주지만<br><span class="accent">방향은 사람이 잡는다</span></h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 17px; margin: 10px 0;">실행이 빨라진 만큼, 잘못된 방향으로 가는 속도도 빨라졌다.</p>
+  <div class="grid" style="grid-template-columns: 1fr; gap: 10px; margin-top: 10px;">
+    <div class="takeaway">
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div class="metric-sm accent" style="flex-shrink: 0;">01</div>
+        <div>
+          <p style="font-size: 17px; color: #fff; font-weight: 700;">배경과 맥락</p>
+          <p style="font-size: 16px; margin-top: 4px;">왜 하는지가 명확해야 한다 — 자체 기여모델도, SEO도, 브랜디드도 "왜"에서 출발</p>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div class="metric-sm accent" style="flex-shrink: 0;">02</div>
+        <div>
+          <p style="font-size: 17px; color: #fff; font-weight: 700;">방향을 더 자주 점검하라</p>
+          <p style="font-size: 16px; margin-top: 4px;">AI로 브랜디드 · SEO · Paid · CRM을 병렬로 돌릴 수 있지만, 각각이 같은 방향을 향하는지 더 자주 확인해야 한다</p>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div class="metric-sm accent" style="flex-shrink: 0;">03</div>
+        <div>
+          <p style="font-size: 17px; color: #fff; font-weight: 700;">판단과 의사결정</p>
+          <p style="font-size: 16px; margin-top: 4px;">156만 vs 99만 — 숫자의 크기가 아니라 숫자의 의미를 보는 역량이 그로스를 만든다</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ADDITIONAL ═══════════ -->
+<section>
+  <span class="tag tag-accent">ADDITIONAL</span>
+  <h2>그로스를 만드는 <span class="accent">마인드</span></h2>
+  <div class="divider-sm"></div>
+  <p style="font-size: 17px; margin: 10px 0;">사례와 별개로, 그로스에 가장 중요하다고 생각하는 것</p>
+  <div class="grid" style="grid-template-columns: 1fr; gap: 12px; margin-top: 14px;">
+    <div class="takeaway">
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div class="metric-sm accent" style="flex-shrink: 0;">01</div>
+        <div>
+          <p style="font-size: 17px; color: #fff; font-weight: 700;">BM을 완벽히 파악하고, 대표의 마인드로 판단하라</p>
+          <p style="font-size: 16px; margin-top: 4px;">내가 회사의 성장에 어떻게 기여하는지 객관화할 수 있어야 한다</p>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div class="metric-sm accent" style="flex-shrink: 0;">02</div>
+        <div>
+          <p style="font-size: 17px; color: #fff; font-weight: 700;">마케터라고 마케팅에 한정하지 말 것</p>
+          <p style="font-size: 16px; margin-top: 4px;">성장에 도움이 되는 일이라면 유관부서와 적극적으로 소통해서 결과를 만들어라</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 14. CLOSING ═══════════ -->
+<section>
+  <div class="chapter-title" style="flex-direction: column;">
+    <h1 style="font-size: 2.2em;">감사합니다.</h1>
+    <div class="divider" style="margin: 16px 0;"></div>
+    <p style="font-size: 18px; color: var(--gray);">편하게 질문해주세요.</p>
+    <p style="font-size: 18px; color: var(--dim); margin-top: 20px;">김현우 | 트립스토어 CMO</p>
+  </div>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  controls: true,
+  progress: true,
+  center: true,
+  transition: 'fade',
+  transitionSpeed: 'fast',
+  width: 960,
+  height: 700,
+  margin: 0.04
+});
+</script>
+</body>
+</html>
